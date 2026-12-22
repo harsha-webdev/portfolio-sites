@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smash Hall | Book a badminton court</title>
+<meta name="description" content="See which badminton courts are free and book one by the hour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--mat:#0d5c75;--ink:#0a2c3a;--floor:#e6b980;--plank:#d9a868;--hit:#ff6b1a;--page:#fff;--soft:#eaf2f4}
+*{box-sizing:border-box;margin:0}
+body{font:400 1rem/1.5 Saira,system-ui,sans-serif;color:var(--ink);background:var(--page)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hit);outline-offset:3px}
+.wrap{width:min(1320px,100% - 2.5rem);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1.1rem}
+.logo{font-weight:900;font-stretch:125%;font-size:1.3rem;text-decoration:none;color:inherit}
+header a:last-child{color:inherit;text-underline-offset:.3em;padding:.6rem 0}
+h1,h2{font-stretch:62%;font-weight:800;line-height:.95;letter-spacing:-.005em}
+h1{font-size:clamp(3rem,7vw,5.6rem);padding-block:.6rem 1.6rem}
+h2{font-size:clamp(2.1rem,4vw,3.2rem)}
+.book{display:grid;grid-template-columns:350px 1fr;gap:1.6rem 2.6rem;align-items:start;padding-bottom:4.5rem}
+fieldset{border:0;padding:0;margin-bottom:1.6rem;min-width:0}
+legend{font-weight:700;font-size:1.15rem;margin-bottom:.6rem;padding:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.opt{border:0;background:var(--soft);min-height:46px;border-radius:3px;font-weight:600;font-variant-numeric:tabular-nums}
+.opt:hover:not(:disabled){background:#cfe0e5}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.opt:disabled{background:none;color:#6d8089;text-decoration:line-through;cursor:not-allowed}
+.days .opt{padding:.45rem 0;line-height:1.15;font-size:.92rem;font-stretch:85%}.days b{display:block;font-size:1.35rem;font-weight:700}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.hall{background:repeating-linear-gradient(90deg,var(--floor) 0 38px,var(--plank) 38px 39px);padding:clamp(14px,2.6vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,30px)}
+.court{position:relative;border:0;padding:0;background:var(--mat);aspect-ratio:13.4/6.9;color:#fff;transition:background .2s;display:block;width:100%}
+.court svg{position:absolute;inset:0;width:100%;height:100%}
+.court span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:inherit;padding:.15rem .7rem;text-align:center;line-height:1.05;white-space:nowrap;font-weight:600}
+.court b{display:block;font-size:clamp(1.7rem,3.6vw,3.1rem);font-stretch:62%;font-weight:800;line-height:.95}
+.court:hover:not(:disabled){background:#0a4a5f}
+.court[aria-pressed=true]{background:#c74600}
+.court:disabled{background:#756c62;cursor:not-allowed}.court:disabled svg{opacity:.5}
+.court.mine:disabled{background:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;background:var(--ink);color:#fff;padding:1.2rem 1.5rem;flex-wrap:wrap}
+.bar strong{font-size:1.9rem;font-stretch:75%;line-height:1.1;display:block}
+.go{border:0;background:var(--hit);color:#1d0d02;font-weight:700;font-size:1.1rem;padding:.85rem 1.5rem;border-radius:3px;min-height:50px}
+.go:hover:not(:disabled){background:#ff8743}.go:disabled{background:#3b5864;color:#c5d2d7;cursor:not-allowed}
+.lower{background:var(--soft);padding-block:4rem}
+.lower .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:4rem}
+.bk{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid #b9cdd3}
+.bk strong{font-size:1.25rem;display:block}
+.txt{border:0;background:none;text-decoration:underline;min-height:44px;padding:0 .3rem}
+.lower p{margin-top:1rem;max-width:44ch}
+table{width:100%;border-collapse:collapse;margin-top:1.2rem}th,td{text-align:left;padding:.7rem 0;border-bottom:1px solid #b9cdd3;font-weight:400}td{text-align:right;font-weight:700;white-space:nowrap}
+footer{padding-block:1.6rem}
+dialog{border:0;padding:2rem;margin:auto;width:min(460px,calc(100vw - 2rem));color:inherit;border-radius:3px}dialog::backdrop{background:rgba(10,44,58,.7)}
+dialog p{margin:.8rem 0 1.2rem}label{font-weight:700;display:block;margin-bottom:.25rem}
+input{width:100%;padding:.7rem .8rem;border:1.5px solid #6d8089;border-radius:3px;min-height:48px}[aria-invalid=true]{border:2px solid #b3261e}
+.err{color:#b3261e;min-height:1.6em;display:block;font-size:.95rem}
+.btns{display:flex;gap:1rem;align-items:center;margin-top:.4rem}
+@media(max-width:900px){.book{grid-template-columns:1fr;padding-bottom:3rem}.lower .wrap{grid-template-columns:1fr;gap:3rem}.bar{position:sticky;bottom:0;margin-inline:-1.25rem;padding:.9rem 1.25rem;z-index:2}.bar strong{font-size:1.45rem}.bar .go{padding:.7rem 1.1rem}.hall{margin-inline:-1.25rem}.times{grid-template-columns:repeat(4,1fr)}h1{padding-bottom:1.1rem}}
+@media(max-width:520px){.court{aspect-ratio:13.4/8.6}.court span{font-size:.88rem;padding:.1rem .35rem}.bar{flex-wrap:nowrap}.go{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="logo" href="#top">Smash Hall</a><a href="#mine">Your bookings</a></header>
+<main id="top">
+<div class="wrap"><h1>Find a free badminton court</h1>
+<div class="book">
+ <div>
+  <fieldset><legend>Day</legend><div class="days" id="days"></div></fieldset>
+  <fieldset><legend>Start time</legend><div class="times" id="times"></div></fieldset>
+  <fieldset><legend>How long</legend><div class="two" id="len"></div></fieldset>
+  <fieldset style="margin:0"><legend>Racket hire, ₹50 each</legend><div class="times" id="rk"></div></fieldset>
+ </div>
+ <div><div class="hall" id="hall" role="group" aria-label="Courts"></div><div class="bar"><div aria-live="polite"><strong id="sTop"></strong><span id="sSub"></span></div><button class="go" id="go">Book court</button></div></div>
+</div></div>
+<section class="lower"><div class="wrap"><div id="mine" tabindex="-1"><h2>Your bookings</h2><div id="list" aria-live="polite"></div></div>
+<div><h2>Court prices</h2><table><tr><th scope="row">Weekdays before 5 pm</th><td>₹300 an hour</td></tr><tr><th scope="row">Weekdays from 5 pm</th><td>₹450 an hour</td></tr><tr><th scope="row">Saturday and Sunday</th><td>₹450 an hour</td></tr></table><p>Open every day from 6 am to 10 pm. Wear non-marking shoes on court.</p></div></div></section>
+</main>
+<footer><div class="wrap">Smash Hall is a concept website. The venue is fictional, and bookings stay in this browser.</div></footer>
+<dialog id="dlg" aria-labelledby="dt"><form novalidate id="form"><h2 id="dt">Book court</h2><p id="dSum"></p><label for="nm">Name</label><input id="nm" autocomplete="name" aria-describedby="e1"><span class="err" id="e1"></span><label for="ph">Mobile number</label><input id="ph" inputmode="tel" autocomplete="tel" aria-describedby="e2"><span class="err" id="e2"></span><div class="btns"><button class="go">Book court</button><button type="button" class="txt" id="back">Go back</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),rs=n=>'₹'+n.toLocaleString('en-IN'),OPEN=6,CLOSE=22,COURTS=6;
+const hr=h=>`${h%12||12} ${h<12?'am':'pm'}`,iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day=k=>new Date(k+'T12:00'),long=k=>day(k).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+const now=new Date(),D=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()+i);return iso(d)});
+let mine=[];try{mine=JSON.parse(localStorage.getItem('smash'))||[]}catch{}
+const S={d:D[0],h:null,n:1,c:null,r:0};
+const past=(d,h)=>d===D[0]&&h<=now.getHours();
+// Demo availability: a stable pseudo-random value for each day, hour and court. Evenings are busier.
+const busy=(d,h,c)=>{let x=2166136261;for(const ch of`${d}/${h}/${c}`)x=Math.imul(x^ch.charCodeAt(0),16777619);x^=x>>>13;x=Math.imul(x,1540483477);x^=x>>>15;return(x>>>0)/4294967296<(h>=17&&h<21?.62:h<9?.42:.2)};
+const own=(d,h,c)=>mine.some(b=>b.d===d&&b.c===c&&h>=b.h&&h<b.h+b.n);
+const hours=()=>Array.from({length:S.n},(_,i)=>S.h+i);
+const free=(d,h,c,n=S.n)=>{for(let i=h;i<h+n;i++)if(i>=CLOSE||past(d,i)||busy(d,i,c)||own(d,i,c))return false;return true};
+const anyFree=(d,h,n=S.n)=>Array.from({length:COURTS},(_,i)=>i+1).some(c=>free(d,h,c,n));
+const rate=(d,h)=>[0,6].includes(day(d).getDay())||h>=17?450:300;
+const cost=()=>hours().reduce((s,h)=>s+rate(S.d,h),0)+S.r*50;
+const first=()=>{for(let h=OPEN;h<CLOSE;h++)if(anyFree(S.d,h))return h;return null};
+const near=t=>Array.from({length:CLOSE-OPEN},(_,i)=>i+OPEN).filter(h=>anyFree(S.d,h)).sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0]??null;
+const LINES='<svg viewBox="0 0 1340 690" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="5" aria-hidden="true"><path d="M30 30H1310V660H30ZM30 78H1310M30 612H1310M106 30V660M1234 30V660M481 30V660M859 30V660M30 345H481M859 345H1310"/><path d="M670 12V678" stroke-width="9" stroke-dasharray="14 8"/></svg>';
+function opts(el,arr){const f=document.activeElement?.dataset?.v,inEl=$(el).contains(document.activeElement);$(el).innerHTML=arr.map(([v,l,on,off,a])=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${on}"${off?' disabled':''}${a?` aria-label="${a}"`:''}>${l}</button>`).join('');if(inEl)$(el).querySelector(`[data-v="${f}"]`)?.focus()}
+function draw(){
+ if(S.h===null||!anyFree(S.d,S.h))S.h=near(S.h??18);
+ if(S.c&&(S.h===null||!free(S.d,S.h,S.c)))S.c=null;
+ opts('#days',D.map((k,i)=>[k,`${i?day(k).toLocaleDateString('en-IN',{weekday:'short'}):'Today'}<b>${day(k).getDate()}</b>`,k===S.d,false,long(k)]));
+ opts('#times',Array.from({length:CLOSE-OPEN},(_,i)=>i+OPEN).map(h=>[h,hr(h),h===S.h,!anyFree(S.d,h)]));
+ opts('#len',[1,2].map(n=>[n,n+(n>1?' hours':' hour'),n===S.n]));
+ opts('#rk',[0,1,2,4].map(n=>[n,n||'None',n===S.r]));
+ const act=document.activeElement?.dataset?.court;
+ $('#hall').innerHTML=Array.from({length:COURTS},(_,i)=>i+1).map(c=>{const ok=S.h!==null&&free(S.d,S.h,c),m=S.h!==null&&hours().some(h=>own(S.d,h,c)),t=c===S.c?'Selected':ok?'Free':m?'Yours':'Taken';return`<button type="button" class="court${m?' mine':''}" data-court="${c}" aria-label="Court ${c}, ${t}" aria-pressed="${c===S.c}"${ok?'':' disabled'}>${LINES}<span><b>${c}</b>${t}</span></button>`}).join('');
+ if(act)$(`[data-court="${act}"]`)?.focus();
+ const n=S.h===null?0:Array.from({length:COURTS},(_,i)=>i+1).filter(c=>free(S.d,S.h,c)).length;
+ $('#sTop').textContent=S.h===null?'No courts left':S.c?`Court ${S.c}, ${rs(cost())}`:`${n} ${n===1?'court':'courts'} free`;
+ $('#sSub').textContent=S.h===null?'Choose another day.':`${day(S.d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}, ${hr(S.h)} to ${hr(S.h+S.n)}${S.c?'':'. Tap a court to choose it.'}`;
+ $('#go').disabled=!S.c;
+ mine.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.h-b.h);const L=mine.filter(b=>b.d>=D[0]);
+ $('#list').innerHTML=L.length?L.map(b=>`<div class="bk"><div><strong>Court ${b.c}, ${hr(b.h)} to ${hr(b.h+b.n)}</strong>${long(b.d)}, ${rs(b.p)}</div><button class="txt" data-x="${b.id}" aria-label="Cancel court ${b.c} on ${long(b.d)}">Cancel booking</button></div>`).join(''):'<p>You have no bookings yet. Choose a free court above and it will appear here.</p>'}
+const save=()=>{try{localStorage.setItem('smash',JSON.stringify(mine))}catch{}};
+const on=(el,f)=>$(el).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){f(b.dataset.v);draw()}});
+on('#days',v=>S.d=v);on('#times',v=>S.h=+v);on('#len',v=>S.n=+v);on('#rk',v=>S.r=+v);
+$('#hall').onclick=e=>{const b=e.target.closest('[data-court]');if(b){const c=+b.dataset.court;S.c=S.c===c?null:c;draw()}};
+$('#list').onclick=e=>{const b=e.target.closest('[data-x]');if(b){mine=mine.filter(m=>m.id!==+b.dataset.x);save();draw();$('#mine').focus()}};
+$('#go').onclick=()=>{$('#dSum').textContent=`Court ${S.c} on ${long(S.d)}, ${hr(S.h)} to ${hr(S.h+S.n)}${S.r?`, with ${S.r} ${S.r>1?'rackets':'racket'}`:''}. Pay ${rs(cost())} at the desk.`;$('#dlg').showModal()};
+$('#back').onclick=()=>$('#dlg').close();
+$('#form').onsubmit=e=>{e.preventDefault();const set=(i,er,m)=>{$(er).textContent=m;$(i).setAttribute('aria-invalid',!!m);return m&&$(i)};
+ const bad=[set('#nm','#e1',$('#nm').value.trim()?'':'Enter your name.'),set('#ph','#e2',/^(\+?91)?[6-9]\d{9}$/.test($('#ph').value.replace(/[\s-]/g,''))?'':'Enter a 10-digit Indian mobile number.')].filter(Boolean);
+ if(bad.length)return bad[0].focus();
+ mine.push({id:Date.now(),d:S.d,h:S.h,n:S.n,c:S.c,p:cost()});save();S.c=null;S.r=0;$('#dlg').close();draw();$('#mine').scrollIntoView({block:'center'});$('#mine').focus({preventScroll:true})};
+if(first()===null)S.d=D[1];else S.d=D[0];S.h=[18,17,19].find(h=>anyFree(S.d,h))??null;draw();
+</script>
+</body></html>

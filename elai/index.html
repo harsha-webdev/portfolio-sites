@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elai | Banana leaf meals</title>
+<meta name="description" content="Elai serves a full South Indian vegetarian meal on a banana leaf. See what is on the leaf and book a table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#2f7d3b;--deep:#12432a;--steel:#e3ebe8;--rice:#fbfdf9;--turmeric:#f2b01e;--beet:#9c1f4b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.55 "Anek Latin",system-ui,sans-serif;color:var(--deep);background:var(--steel)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beet);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:1.1rem}
+.logo{font-size:1.9rem;font-weight:800;font-stretch:125%;text-decoration:none;line-height:1}
+nav{display:flex;gap:1.6rem;align-items:center}
+nav a{text-underline-offset:.3em;text-decoration-thickness:1px}
+.btn{display:inline-block;border:0;background:var(--beet);color:#fff;font:600 1.0625rem/1 "Anek Latin",sans-serif;padding:.95rem 1.4rem .85rem;border-radius:4px 18px 4px 18px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#7d1439}
+h1,h2{font-stretch:75%;font-weight:700;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.9rem,7.4vw,6rem);max-width:13ch}
+h2{font-size:clamp(2.2rem,4.6vw,3.7rem)}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:end;padding-block:1.5rem 1rem}
+.intro p{max-width:38ch;margin-bottom:.5rem}
+.table{position:relative;aspect-ratio:1000/430;margin-block:.5rem 0}
+.table>svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 8px rgba(18,67,42,.28))}
+.dish{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
+.dish svg{width:100%;height:100%;overflow:visible;display:block;transition:transform .2s}
+.dish:hover svg,.dish[aria-pressed=true] svg{transform:scale(1.09)}
+.dish::after{content:"";position:absolute;inset:-5%;border-radius:50%;border:3px solid transparent}
+.dish[aria-pressed=true]::after{border-color:var(--rice)}
+@keyframes serve{from{opacity:0;transform:translate(-50%,-85%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%)}}
+.dish{animation:serve .4s both cubic-bezier(.2,.8,.3,1.1);animation-delay:calc(var(--i)*.13s + .25s)}
+.note{display:grid;grid-template-columns:minmax(9rem,auto) 1fr auto;gap:.4rem 2.5rem;align-items:center;background:var(--rice);padding:1.4rem 1.8rem;border-radius:4px 28px 4px 28px;min-height:7rem;margin-bottom:5rem}
+.note h3{font-size:1.9rem;font-stretch:75%;line-height:1}
+.note p{max-width:58ch}
+.step{display:flex;gap:.5rem}
+.step button{width:46px;height:46px;border-radius:50%;border:2px solid var(--deep);background:none;color:var(--deep);cursor:pointer;display:grid;place-items:center}
+.step button:hover{background:var(--deep);color:#fff}
+.meals{background:var(--deep);color:var(--rice);padding-block:5rem}
+.meals .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem}
+.meals .lead{max-width:32ch;margin-top:1.2rem;color:#cfe3d4}
+.meal{display:grid;grid-template-columns:1fr auto;gap:.2rem 2rem;padding-block:1.5rem;border-bottom:1px solid #35694b}
+.meal:first-child{padding-top:0}.meal:last-child{border:0}
+.meal h3{font-size:1.7rem;font-weight:600;line-height:1.1}
+.meal b{font-size:1.7rem;font-weight:600;color:var(--turmeric);line-height:1.1}
+.meal p{color:#cfe3d4;max-width:52ch}
+.visit{padding-block:5rem}
+.visit .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem;align-items:start}
+.hours{width:100%;border-collapse:collapse;margin-top:1.6rem}
+.hours th,.hours td{text-align:left;padding:.65rem 0;border-bottom:1px solid #b7c9c1;font-weight:400;vertical-align:top}
+.hours th{font-weight:600;padding-right:1rem}
+form{background:var(--rice);padding:2.2rem;border-radius:4px 48px 4px 48px;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+form h2,.full{grid-column:1/-1}
+label{font-weight:600;display:block;margin-bottom:.25rem}
+input,select{width:100%;font:inherit;color:inherit;padding:.7rem .8rem;border:1.5px solid #7f9c8c;border-radius:4px;background:#fff;min-height:48px}
+[aria-invalid=true]{border-color:var(--beet);border-width:2px}
+.err{color:var(--beet);font-size:.95rem;min-height:1.4em;display:block}
+.done{grid-column:1/-1}.done h2{margin-bottom:1rem}.done .btn{margin-top:1.4rem}
+footer{padding-block:1.6rem 2rem;border-top:1px solid #b7c9c1}
+@media(max-width:760px){
+ nav a:not(.btn){display:none}
+ .intro,.meals .wrap,.visit .wrap{grid-template-columns:1fr;gap:1.6rem}
+ .table{aspect-ratio:1/1.12}
+ .dish{left:var(--mx);top:var(--my);width:calc(var(--w)*2.15)}
+ .note{grid-template-columns:1fr auto;padding:1.3rem;min-height:13rem;align-content:start;margin-bottom:3.5rem}
+ .note p{grid-column:1/-1;grid-row:2}
+ form{grid-template-columns:1fr;padding:1.5rem}
+ .meals,.visit{padding-block:3.5rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">Elai</a><nav aria-label="Main"><a href="#meals">Meals</a><a href="#visit">Hours</a><a class="btn" href="#book">Book a table</a></nav></div></header>
+<main id="top">
+<section class="wrap">
+ <div class="intro"><h1>Lunch comes on a leaf</h1><p>Nine vegetarian dishes, served by hand onto a fresh banana leaf. Tap a dish to see what it is and how to eat it.</p></div>
+ <div class="table" id="table">
+  <svg viewBox="0 0 1000 430" preserveAspectRatio="none" aria-hidden="true">
+   <defs><clipPath id="c"><path d="M14 205C60 70 210 18 420 14c230-5 440 10 566 34 6 90 7 240 0 330-130 28-340 42-560 38C200 412 55 345 14 205Z"/></clipPath></defs>
+   <g clip-path="url(#c)"><rect width="1000" height="430" fill="#3b8f45"/><rect y="212" width="1000" height="218" fill="#328140"/><g id="veins" stroke="#5fae5c" stroke-width="1.6" fill="none" opacity=".6"></g><path d="M0 206Q500 196 1000 207v12Q500 208 0 212Z" fill="#a9d07a"/></g>
+  </svg>
+ </div>
+ <div class="note" aria-live="polite"><h3 id="nName"></h3><p id="nText"></p><div class="step"><button id="prev" aria-label="Previous dish"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4 6 10l6 6"/></svg></button><button id="next" aria-label="Next dish"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m8 4 6 6-6 6"/></svg></button></div></div>
+</section>
+<section class="meals" id="meals"><div class="wrap">
+ <div><h2>Three ways to eat</h2><p class="lead">Rice and sambar are refilled until you ask us to stop. Every meal is vegetarian.</p></div>
+ <div>
+  <div class="meal"><h3>Full leaf</h3><b>₹320</b><p>All nine dishes, with payasam to finish. Served at lunch only.</p></div>
+  <div class="meal"><h3>Half leaf</h3><b>₹210</b><p>Rice, sambar, one vegetable, appalam and pickle.</p></div>
+  <div class="meal"><h3>Evening tiffin</h3><b>₹160</b><p>Two idlis, a crisp dosa and a vada, with sambar and coconut chutney.</p></div>
+ </div></div></section>
+<section class="visit" id="visit"><div class="wrap">
+ <div><h2>Come hungry, come early</h2><table class="hours"><tr><th scope="row">Lunch</th><td>Every day, 12:00 to 3:30 pm</td></tr><tr><th scope="row">Tiffin</th><td>Tuesday to Sunday, 5:30 to 9:30 pm</td></tr><tr><th scope="row">Groups</th><td>Up to 8 people can book online</td></tr><tr><th scope="row">Allergies</th><td>Several dishes contain mustard, nuts or milk. Tell your server before the meal starts.</td></tr></table></div>
+ <form id="book" novalidate>
+  <h2>Book a table</h2>
+  <div class="full"><label for="name">Name</label><input id="name" autocomplete="name" aria-describedby="eName"><span class="err" id="eName"></span></div>
+  <div><label for="date">Date</label><input id="date" type="date" aria-describedby="eDate"><span class="err" id="eDate"></span></div>
+  <div><label for="time">Time</label><select id="time" aria-describedby="eTime"></select><span class="err" id="eTime"></span></div>
+  <div class="full"><label for="size">People</label><select id="size"></select></div>
+  <div class="full"><button class="btn">Book table</button></div>
+ </form></div></section>
+</main>
+<footer><div class="wrap">Elai is a concept website. The restaurant is fictional and bookings are not sent anywhere.</div></footer>
+<script>
+const $=s=>document.querySelector(s);
+let seed=7;const R=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return b+(a-b)*seed/2147483647};
+const spot=r=>{const a=R(6.283),d=Math.sqrt(R())*r;return[50+Math.cos(a)*d,50+Math.sin(a)*d*.86]};
+const pick=a=>a[Math.floor(R(a.length))];
+const bits=(n,r,f)=>Array.from({length:n},()=>f(...spot(r))).join('');
+const blob=(c,r=44)=>{let p=[];for(let i=0;i<10;i++){const a=i*.6283,q=r*R(1.04,.9);p.push([50+Math.cos(a)*q,50+Math.sin(a)*q*.88])}let d='';p.forEach((v,i)=>{const n=p[(i+1)%10],m=[(v[0]+n[0])/2,(v[1]+n[1])/2];d+=(i?'Q'+v+' ':'M'+[(v[0]+p[9][0])/2,(v[1]+p[9][1])/2]+'Q'+v+' ')+m});return`<path d="${d}Z" fill="${c}"/>`};
+const cube=(cs,s)=>(x,y)=>`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s*R(1,.7)}" rx="1.5" fill="${pick(cs)}" transform="rotate(${R(180)} ${x} ${y})"/>`;
+const grain=(cs,a,b)=>(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${pick(cs)}" transform="rotate(${R(180)} ${x} ${y})"/>`;
+const shade='<ellipse cx="51" cy="56" rx="45" ry="39" fill="#12432a" opacity=".35"/>';
+const D=[
+ ['Mango pickle','Raw mango in chilli and mustard oil. It is strong, so take a little with each mouthful of rice.',12,38,7,20,26,()=>blob('#b5341c',36)+bits(16,28,cube(['#d8691f','#8e1f12','#e2902a'],12))],
+ ['Banana chips','Thin slices of green banana fried in coconut oil. Eat them whenever you like.',21,24,9,44,15,()=>bits(11,30,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="13" fill="${pick(['#f4c33c','#eeb52b','#f8d161'])}" stroke="#c98a15" stroke-width="1.5"/>`)],
+ ['Beans poriyal','Green beans tossed with mustard seeds and fresh coconut. Dry and mild, good with sambar rice.',34,25,11.5,74,17,()=>blob('#3f7a22')+bits(75,38,cube(['#6aa632','#4d8a27','#8bc34a','#f7f7ea'],8))],
+ ['Beetroot','Diced beetroot cooked until sweet, with a little green chilli behind it.',48,24,11,24,41,()=>blob('#7a1440')+bits(65,37,cube(['#a01d57','#8a1549','#c23a73'],9))],
+ ['Pumpkin kootu','Pumpkin and lentils simmered with coconut. Soft and slightly sweet.',62,24,11.5,76,38,()=>blob('#dd9a2b')+bits(24,32,cube(['#f0b445','#e8852a','#f7cf74'],13))],
+ ['Rice','The centre of the meal. Make a small well in the middle so the sambar has somewhere to go.',44,71,20,40,68,()=>blob('#eef2e6',47)+bits(260,42,grain(['#fff','#f6f8ee','#e3e9d8'],4.2,1.5))],
+ ['Sambar','Lentils, tamarind and vegetables. This is the first thing to pour over your rice.',64,70,13,76,60,()=>blob('#a8521a')+bits(8,28,cube(['#e07b28','#6d9a34','#c7401f'],12))+bits(20,36,grain(['#d98a35','#5a7f26'],2.6,1.5))],
+ ['Appalam','A crisp lentil wafer. Break it up over the rice for crunch.',80,66,14,72,84,()=>blob('#f0cf86',46)+bits(34,38,(x,y)=>`<circle cx="${x}" cy="${y}" r="${R(5,1.5)}" fill="#f9e3ac" stroke="#cf9d45" stroke-width=".8"/>`)],
+ ['Payasam','Milk, vermicelli and cashews, warm and sweet. It comes last.',80,27,11,50,34,()=>blob('#f6e6bd')+bits(26,34,grain(['#fff6dc','#e7cf95'],7,1.1))+bits(6,26,grain(['#d99b46'],6,3.4))]
+];
+let v='';for(let x=-40;x<1000;x+=17)v+=`<path d="M${x} 206Q${x+38} 100 ${x+66} 0M${x} 212Q${x+38} 320 ${x+66} 430"/>`;$('#veins').innerHTML=v;
+let cur=5;
+D.forEach((d,i)=>{const b=document.createElement('button');b.className='dish';b.type='button';b.setAttribute('aria-label',d[0]);b.style.cssText=`--x:${d[2]}%;--y:${d[3]}%;--w:${d[4]}%;--mx:${d[5]}%;--my:${d[6]}%;--i:${i}`;b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${shade}${d[7]()}</svg>`;b.onclick=()=>show(i);$('#table').append(b)});
+function show(i){cur=(i+D.length)%D.length;document.querySelectorAll('.dish').forEach((b,j)=>b.setAttribute('aria-pressed',j===cur));$('#nName').textContent=D[cur][0];$('#nText').textContent=D[cur][1]}
+$('#prev').onclick=()=>show(cur-1);$('#next').onclick=()=>show(cur+1);show(5);
+
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date());
+$('#date').min=today();
+$('#size').innerHTML=Array.from({length:8},(_,i)=>`<option value="${i+1}"${i==1?' selected':''}>${i+1}</option>`).join('');
+const label=t=>{const[h,m]=t.split(':');return`${h%12||12}:${m} pm`};
+function times(){const v=$('#date').value,day=v?new Date(v+'T12:00').getDay():-1;let L=['12:00','12:30','13:00','13:30','14:00','14:30'],T=day===1?[]:['17:30','18:00','18:30','19:00','19:30','20:00','20:30'];
+ const n=new Date(),now=n.getHours()*60+n.getMinutes(),ok=t=>{if(v!==today())return true;const[h,m]=t.split(':');return h*60+ +m>now};
+ const g=(n,a)=>{a=a.filter(ok);return a.length?`<optgroup label="${n}">${a.map(t=>`<option value="${t}">${label(t)}</option>`).join('')}</optgroup>`:''};
+ $('#time').innerHTML='<option value="">Choose a time</option>'+g('Lunch',L)+g('Tiffin',T)}
+$('#date').onchange=times;times();
+const form=$('#book'),fieldset=form.innerHTML;
+form.onsubmit=e=>{e.preventDefault();const n=$('#name').value.trim(),d=$('#date').value,t=$('#time').value;
+ const set=(id,er,m)=>{$(er).textContent=m;$(id).setAttribute('aria-invalid',!!m);return m?$(id):null};
+ const bad=[set('#name','#eName',n?'':'Enter a name for the booking.'),set('#date','#eDate',!d?'Choose a date.':d<today()?'Choose today or a later date.':''),set('#time','#eTime',t?'':'Choose a time.')].filter(Boolean);
+ if(bad.length)return bad[0].focus();
+ const s=$('#size').value,day=new Date(d+'T12:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ form.innerHTML='<div class="done" role="status" tabindex="-1"><h2>Table booked</h2><p></p><p>When you finish, fold the leaf towards you. It tells the kitchen you enjoyed the meal.</p><button type="button" class="btn">Book another table</button></div>';
+ form.querySelector('p').textContent=`${n}, your table for ${s} is set for ${day} at ${label(t)}.`;form.querySelector('.done').focus();form.querySelector('button').onclick=()=>location.reload()};
+</script>
+</body></html>

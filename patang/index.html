@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patang | Paper kites and line</title>
+<meta name="description" content="Shop paper kites by wind strength, choose your colours and pick up line and reels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#9fd0f0;--haze:#d5ebf8;--ink:#1c2763;--pink:#d4145a;--sun:#ffc91f;--paper:#fff}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.0625rem/1.5 Gabarito,system-ui,sans-serif;color:var(--ink);background:var(--haze)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
+.hero{background:var(--sky);position:relative;height:min(780px,92vh);min-height:600px;overflow:hidden;touch-action:pan-y}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:1.2rem;position:relative;z-index:3}
+.logo{font-weight:900;font-size:1.75rem;letter-spacing:-.03em;color:inherit;text-decoration:none}
+.cartbtn{border:0;background:var(--ink);color:#fff;border-radius:99px;padding:.7rem 1.2rem;font-weight:600;min-height:46px}
+.hero h1{font-size:clamp(3.2rem,8.6vw,7.4rem);font-weight:800;line-height:.9;letter-spacing:-.045em;max-width:7.5ch}
+.copy{position:relative;z-index:2;padding-top:clamp(1rem,6vh,4.5rem);pointer-events:none}
+.copy p{max-width:34ch;font-size:1.2rem;margin:1.5rem 0 1.7rem}
+.copy a{pointer-events:auto}
+.main{display:inline-block;border:0;background:var(--pink);color:#fff;font-weight:700;font-size:1.1rem;padding:.95rem 1.5rem;text-decoration:none;border-radius:8px}
+.main:hover{background:#b10d49}
+#air{position:absolute;inset:0;width:100%;height:100%}
+.roofs{position:absolute;bottom:-1px;left:0;width:100%;height:92px}
+.shop{padding-block:4rem 5rem}
+.bar{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;justify-content:space-between;align-items:end;margin-bottom:2.2rem}
+h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.035em;line-height:1}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.filters button{border:2px solid var(--ink);background:none;border-radius:99px;padding:.5rem 1.05rem;font-weight:600;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6rem 1.4rem}
+.item .pic{display:block;background:var(--sky);aspect-ratio:1/1.08;padding:11%;border-radius:6px}
+.item.big{grid-column:span 2;grid-row:span 1}
+.item.big .pic{aspect-ratio:auto;height:calc((min(1240px,100vw - 2.5rem) - 4.2rem)/4*1.08);padding:3%}
+.item[data-id=suraj] .pic{background:var(--sun)}
+.pic svg{width:100%;height:100%;overflow:visible;display:block;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.item:hover .kite{transform:rotate(-7deg) translateY(-4px)}
+.row{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;font-size:1.2rem;font-weight:700;line-height:1.2}
+.item p{margin:.2rem 0 .7rem;color:#3c4779}
+.act{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.sw{display:flex;gap:.15rem;margin-left:-.5rem}
+.sw button{width:40px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.sw i{width:26px;height:26px;transform:rotate(45deg);border:1.5px solid #8b97c6;outline:2px solid transparent;outline-offset:2px}
+.sw [aria-pressed=true] i{outline-color:var(--ink)}
+.add{border:0;background:var(--ink);color:#fff;font-weight:600;border-radius:8px;padding:.6rem 1rem;min-height:44px;margin-left:auto}
+.add:hover{background:var(--pink)}
+.wind{background:var(--ink);color:#fff;padding-block:4.5rem}
+.wind .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem}
+.wind p{color:#cdd6f7;max-width:36ch;margin-top:1rem}
+.wind output{display:block;font-size:1.45rem;font-weight:600;line-height:1.3;min-height:4em;margin-top:1.4rem;max-width:30ch}
+.wind label{display:flex;justify-content:space-between;font-weight:600;font-size:1.2rem}
+input[type=range]{width:100%;height:46px;accent-color:var(--sun);cursor:pointer}
+footer{padding-block:1.8rem}
+dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:rgba(28,39,99,.55)}
+#cart{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100vw);max-width:none;background:var(--paper)}
+#cart[open]{display:flex;flex-direction:column;animation:in .28s ease-out}
+@keyframes in{from{transform:translateX(100%)}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.5rem}
+.top h2{font-size:1.8rem}
+.x{width:46px;height:46px;border:0;background:var(--haze);border-radius:50%;display:grid;place-items:center}
+#lines{flex:1;overflow:auto;padding:0 1.5rem}
+.line{display:grid;grid-template-columns:74px 1fr auto;gap:.2rem 1rem;padding:1rem 0;border-bottom:1px solid #c9d9e8;align-items:center}
+.line .t{background:var(--sky);height:80px;padding:10px;border-radius:6px;grid-row:span 2}.line .t svg{width:100%;height:100%}
+.qty{display:flex;align-items:center;gap:.3rem;grid-column:2/4}
+.qty button{width:44px;height:44px;border:1.5px solid #8b97c6;background:none;border-radius:8px;font-size:1.2rem}
+.qty span{min-width:2rem;text-align:center}.qty .rm{width:auto;border:0;text-decoration:underline;font-size:1rem;margin-left:auto}
+.sum{padding:1.2rem 1.5rem 1.5rem;background:var(--haze)}
+.sum div{display:flex;justify-content:space-between;margin-bottom:.4rem}.sum .tot{font-size:1.35rem;font-weight:700}
+.sum .main{width:100%;margin-top:.6rem}
+.empty{padding:1rem 0;font-size:1.15rem}.empty button{margin-top:1rem}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.item.big .pic{height:auto;aspect-ratio:2/1.1}}
+@media(max-width:640px){.hero{height:680px}.grid{gap:2rem .9rem}.wind .wrap{grid-template-columns:1fr;gap:1.6rem}.row{font-size:1.08rem;flex-direction:column;gap:0}.item p{font-size:.98rem;line-height:1.35}.add{width:100%}.copy p{max-width:25ch;font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero" id="hero">
+ <svg id="air" aria-hidden="true"><path id="string" fill="none" stroke="#1c2763" stroke-width="1.5"/><g id="fly"></g></svg>
+ <svg class="roofs" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true"><path fill="#1c2763" d="M0 92V58h90V36h70v22h110V44h12V20h34v24h84v24h130V40h96v-9h40v9h54v30h120V50h88V26h10V8h26v18h60v36h106V46h140v14h30v32Z"/></svg>
+ <div class="wrap"><header><a class="logo" href="#hero">Patang</a><button class="cartbtn" data-cart>Cart (<span id="count">0</span>)</button></header>
+ <div class="copy"><h1>Go fly a paper kite</h1><p>Light paper kites, matched to the wind you have today. Move across the sky to steer this one.</p><a class="main" href="#shop">Shop kites</a></div></div>
+</div>
+<main>
+<section class="shop wrap" id="shop"><div class="bar"><h2>Kites and line</h2><div class="filters" role="group" aria-label="Filter products"></div></div><div class="grid" id="grid" aria-live="polite"></div></section>
+<section class="wind"><div class="wrap"><div><h2>How windy is it?</h2><p>Check a weather app for the wind speed near you, then set it here.</p></div>
+<div><label for="w"><span>Wind speed</span><span id="wv"></span></label><input id="w" type="range" min="0" max="45" value="14"><output id="wo" for="w"></output><button class="main" id="ws">Show matching kites</button></div></div></section>
+</main>
+<footer><div class="wrap">Patang is a concept store. The products are fictional and no payment is taken.</div></footer>
+<dialog id="cart" aria-labelledby="ct"><div class="top"><h2 id="ct">Cart</h2><button class="x" aria-label="Close cart"><svg width="18" height="18" stroke="currentColor" stroke-width="2.5"><path d="m2 2 14 14M16 2 2 16"/></svg></button></div><div id="lines"></div><div class="sum" id="sum"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),rs=n=>'₹'+n.toLocaleString('en-IN');let uid=0;
+const S='M100 8Q150 40 192 92Q150 146 100 192Q50 146 8 92Q50 40 100 8Z';
+// Each pattern is cut from coloured paper panels. a = base, b and c = panels.
+const P={
+ half:(a,b,c)=>`<path fill="${b}" d="M100 0H200V200H100Z"/><circle cx="100" cy="86" r="30" fill="${c}"/>`,
+ band:(a,b,c)=>`<path fill="${b}" d="M0 66H200V118H0Z"/><path fill="${c}" d="M0 84H200V100H0Z"/>`,
+ eyes:(a,b,c)=>`<path fill="${b}" d="M0 110H200V200H0Z"/><g fill="${c}"><circle cx="66" cy="84" r="19"/><circle cx="134" cy="84" r="19"/></g><g fill="${a}"><circle cx="66" cy="84" r="8"/><circle cx="134" cy="84" r="8"/></g>`,
+ star:(a,b,c)=>`<path fill="${b}" d="M100 30 116 76 164 92 116 108 100 154 84 108 36 92 84 76Z"/><circle cx="100" cy="92" r="13" fill="${c}"/>`,
+ steps:(a,b,c)=>`<path fill="${b}" d="M100 36 158 92 100 150 42 92Z"/><path fill="${c}" d="M100 62 131 92 100 124 69 92Z"/>`,
+ quarter:(a,b,c)=>`<path fill="${b}" d="M100 0H200V92H100ZM0 92H100V200H0Z"/><path fill="${c}" d="M100 70 123 92 100 115 77 92Z"/>`,
+ rays:(a,b,c)=>`<g fill="${b}"><path d="M100 192 0 60V20ZM100 192 60 0H140ZM100 192 200 20V60Z"/></g><circle cx="100" cy="170" r="24" fill="${c}"/>`
+};
+const kite=(p,[a,b,c])=>{const i='k'+uid++;return`<svg class="kite" viewBox="0 0 200 224" aria-hidden="true"><defs><clipPath id="${i}"><path d="${S}"/></clipPath></defs><path d="M100 180 128 220Q100 212 72 220Z" fill="${b}"/><g clip-path="url(#${i})"><path fill="${a}" d="M0 0H200V200H0Z"/>${P[p](a,b,c)}</g><path d="M100 8V192M8 92Q100 6 192 92" fill="none" stroke="#5b3a1e" stroke-width="2.4"/></svg>`};
+const reel=(_,[a,b])=>`<svg class="kite" viewBox="0 0 200 224" aria-hidden="true"><path d="M94 4h12v216H94Z" fill="#a8713a"/><path fill="${b}" d="M48 52H152V64H48ZM48 160H152V172H48Z"/><path fill="${a}" d="M58 64H142Q152 112 142 160H58Q48 112 58 64Z"/><path d="M56 78 144 86M54 92 146 100M53 106 147 114M54 120 146 128M55 134 145 142M57 148 143 154" stroke="#fff" stroke-width="2" opacity=".6"/></svg>`;
+const C={k:'#d4145a',y:'#ffc91f',i:'#1c2763',g:'#0b8f6a',o:'#f26a1b',w:'#ffffff',v:'#6b3fa0',b:'#1f7ae0'},N={k:'Pink',y:'yellow',i:'navy',g:'green',o:'orange',w:'white',v:'purple',b:'blue'},cw=s=>[...s].map(x=>C[x]);
+const I=[
+ {id:'suraj',n:'Suraj',p:'rays',$:240,t:'mid',d:'Large and steady. A good first kite.',c:['kiw','oik','iow'],big:1},
+ {id:'aankh',n:'Aankh',p:'eyes',$:140,t:'light',d:'Lifts in a light breeze.',c:['gyw','kiw','vyw']},
+ {id:'tara',n:'Tara',p:'star',$:160,t:'mid',d:'Turns quickly on a short tug.',c:['iyk','kwy','gwo']},
+ {id:'patti',n:'Patti',p:'band',$:110,t:'light',d:'Our lightest paper, for still days.',c:['wki','ybw','wgo']},
+ {id:'chand',n:'Chand',p:'half',$:130,t:'mid',d:'Two sheets, one clean seam.',c:['iwy','okw','bwk']},
+ {id:'pancha',n:'Pancha',p:'steps',$:190,t:'strong',d:'Double spine for gusty rooftops.',c:['vyk','gwk','kyi']},
+ {id:'chaukhat',n:'Chaukhat',p:'quarter',$:210,t:'strong',d:'Stiff bamboo that holds its shape.',c:['kwi','biy','owi']},
+ {id:'firki',n:'Firki reel',$:350,t:'line',d:'Wooden reel with 500 m of cotton line.',c:['kyw','giw','bow'],big:1},
+ {id:'spare',n:'Spare line',$:120,t:'line',d:'300 m of plain cotton line. No glass coating.',c:['ykw','wiw','oiw'],big:1}
+];
+const art=(x,c)=>(x.p?kite:reel)(x.p,cw(x.c[c]));
+const T=[['all','Everything'],['light','Light wind'],['mid','Steady wind'],['strong','Strong wind'],['line','Line and reels']];
+const sel={};let filter='all',cart=[];try{cart=(JSON.parse(localStorage.getItem('patang'))||[]).filter(l=>I.some(x=>x.id===l.id))}catch{}
+$('.filters').innerHTML=T.map(([k,n])=>`<button data-f="${k}">${n}</button>`).join('');
+function grid(){document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+ $('#grid').innerHTML=I.filter(x=>filter==='all'||x.t===filter).map(x=>{const s=sel[x.id]||0;return`<article class="item${x.big&&filter==='all'?' big':''}" data-id="${x.id}"><div class="pic">${art(x,s)}</div><div class="row"><h3 style="font:inherit">${x.n}</h3><span>${rs(x.$)}</span></div><p>${x.d}</p><div class="act"><div class="sw" role="group" aria-label="${x.n} colours">${x.c.map((c,i)=>{const[a,b]=cw(c);return`<button data-c="${i}" aria-pressed="${i===s}" aria-label="${N[c[0]]} and ${N[c[1]]}"><i style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></i></button>`}).join('')}</div><button class="add">Add to cart</button></div></article>`}).join('')}
+$('.filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;grid()}};
+$('#grid').onclick=e=>{const a=e.target.closest('.item');if(!a)return;const x=I.find(i=>i.id===a.dataset.id),c=e.target.closest('[data-c]');
+ if(c){sel[x.id]=+c.dataset.c;a.querySelector('.pic').innerHTML=art(x,sel[x.id]);a.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b===c))}
+ if(e.target.closest('.add')){const k=sel[x.id]||0,l=cart.find(l=>l.id===x.id&&l.c===k);l?l.q++:cart.push({id:x.id,c:k,q:1});draw();$('#cart').showModal()}};
+function draw(){try{localStorage.setItem('patang',JSON.stringify(cart))}catch{}
+ $('#count').textContent=cart.reduce((n,l)=>n+l.q,0);
+ if(!cart.length){$('#lines').innerHTML='<div class="empty"><p>Your cart is empty. Pick a kite that suits the wind.</p><button class="main" data-close>Shop kites</button></div>';$('#sum').hidden=true;return}
+ $('#sum').hidden=false;let s=0;
+ $('#lines').innerHTML=cart.map((l,i)=>{const x=I.find(x=>x.id===l.id);s+=x.$*l.q;return`<div class="line" data-i="${i}"><div class="t">${art(x,l.c)}</div><strong>${x.n}</strong><span>${rs(x.$*l.q)}</span><div class="qty"><button data-q="-1" aria-label="One fewer ${x.n}">−</button><span>${l.q}</span><button data-q="1" aria-label="One more ${x.n}">+</button><button class="rm" data-q="0">Remove</button></div></div>`}).join('');
+ const d=s>=999?0:80;$('#sum').innerHTML=`<div><span>Subtotal</span><span>${rs(s)}</span></div><div><span>Delivery${d?` (free over ${rs(999)})`:''}</span><span>${d?rs(d):'Free'}</span></div><div class="tot"><span>Total</span><span>${rs(s+d)}</span></div><button class="main" id="pay">Place order</button>`}
+$('#cart').onclick=e=>{const t=e.target;if(t===$('#cart')||t.closest('.x,[data-close]'))return $('#cart').close();
+ const q=t.closest('[data-q]');if(q){const i=+q.closest('.line').dataset.i,n=+q.dataset.q;n?cart[i].q+=n:cart[i].q=0;if(cart[i].q<1)cart.splice(i,1);draw()}
+ if(t.closest('#pay')){cart=[];draw();$('#lines').innerHTML='<div class="empty" role="status"><p><strong>Order placed.</strong> This is a demo store, so nothing will be charged or delivered.</p><button class="main" data-close>Keep browsing</button></div>'}};
+$('#cart').addEventListener('close',draw);
+$('[data-cart]').onclick=()=>$('#cart').showModal();
+const W=v=>v<6?['Too still for a kite. Wait for leaves to start moving.',null]:v<13?['A light breeze. Choose a light paper kite and give it a gentle pull.','light']:v<24?['A steady wind, ideal for most paper kites.','mid']:v<36?['Strong and gusty. Choose a stiffer frame and wear gloves.','strong']:['Too strong for paper. Keep your kite indoors today.',null];
+function wind(){const v=+$('#w').value,[m,f]=W(v);$('#wv').textContent=v+' km/h';$('#wo').textContent=m;$('#ws').style.visibility=f?'':'hidden';$('#ws').dataset.k=f||''}
+$('#w').oninput=wind;$('#ws').onclick=()=>{filter=$('#ws').dataset.k;grid();$('#shop').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+wind();grid();draw();
+// Steerable kite
+const h=$('#hero'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;$('#fly').innerHTML=kite('steps',cw('kyi')).replace('<svg ','<svg width="200" height="224" x="-100" y="-92" ');
+let tx,ty,x,y,seen=true;const home=()=>{const w=h.clientWidth,H=h.clientHeight;tx=w>760?w*.72:w*.7;ty=w>760?H*.4:H*.69};home();x=tx;y=ty;addEventListener('resize',home);
+h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();tx=e.clientX-r.left;ty=Math.min(e.clientY-r.top,h.clientHeight-150)});h.addEventListener('pointerleave',home);
+new IntersectionObserver(e=>{const s=e[0].isIntersecting;if(s&&!seen){seen=s;requestAnimationFrame(tick)}seen=s}).observe(h);
+function tick(t){const w=h.clientWidth,H=h.clientHeight,k=w>760?1.55:.8,f=still?0:1,gx=tx+Math.sin(t/1300)*14*f,gy=ty+Math.sin(t/900)*10*f,dx=(gx-x)*(still?1:.045);x+=dx;y+=(gy-y)*(still?1:.045);
+ $('#fly').setAttribute('transform',`translate(${x} ${y}) rotate(${Math.max(-50,Math.min(50,dx*5+9))}) scale(${k})`);
+ const ax=w*.5,ay=H-60;$('#string').setAttribute('d',`M${x} ${y}Q${(x+ax)/2+20} ${Math.max(y,ay)-10} ${ax} ${ay}`);if(seen)requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+</script>
+</body></html>
