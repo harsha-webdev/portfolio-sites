@@ -34,15 +34,22 @@ function pour(d) {
   const h = heights(d), I = [...document.querySelectorAll('#big i')], f = $('#big .fill');
   I.forEach((el, i) => { el.style.height = (h[i] || 0) + '%'; if (d.parts[i]) el.style.backgroundColor = C[d.parts[i][0]]; });
   f.querySelectorAll('.ice').forEach(e => e.remove()); if (d.ice) f.insertAdjacentHTML('beforeend', ice);
+  $('#now').textContent = `${d.n}, ${egp(d.p)}`;
+  if (window.cup3d) { label(d); if (d !== shown) cup3d.choose(d, h, C); shown = d; return; }
   let y = 4, last = -99; const gap = 46 / $('#pour').clientHeight * 100;
   const at = h.map(v => { const m = Math.max(y + v / 2, last + gap); y += v; last = m; return m; });
+  label(d); at.forEach((v, i) => { $('#tags').children[i].style.bottom = v + '%'; });
+}
+let shown = null;
+function label(d) {
   while ($('#tags').children.length < d.parts.length) $('#tags').append(document.createElement('span'));
   while ($('#tags').children.length > d.parts.length) $('#tags').lastChild.remove();
-  d.parts.forEach(([n, ml], i) => { const s = $('#tags').children[i]; s.innerHTML = `${n}<small>${ml} ml</small>`; s.style.bottom = at[i] + '%'; });
-  $('#now').textContent = `${d.n}, ${egp(d.p)}`;
+  d.parts.forEach(([n, ml], i) => { $('#tags').children[i].innerHTML = `${n}<small>${ml} ml</small>`; });
 }
+const current = () => HERO.find(d => d.n === $('#picker [aria-pressed=true]')?.dataset.n) || HERO[4];
+addEventListener('cup3d', () => pour(current()));
 $('#picker').onclick = e => { const b = e.target.closest('[data-n]'); if (b) pour(HERO.find(d => d.n === b.dataset.n)); };
-requestAnimationFrame(() => pour(HERO[4])); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => pour(HERO.find(d => d.n === $('#picker [aria-pressed=true]').dataset.n)), 150); });
+requestAnimationFrame(() => pour(current())); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => pour(current()), 150); });
 
 /* Menu cards and filter */
 const KINDS = ['All', 'Hot', 'Iced', 'Beans'];

@@ -23,7 +23,7 @@
   <div class="col-lg-6"><h1>Know what’s in your cup</h1><p class="lead">Coffee roasted here, poured by people who like to talk about it. Pick a drink and watch how it’s made.</p>
     <div class="picker" id="picker" role="group" aria-label="Choose a drink"></div>
     <a class="btn btn-primary btn-lg" href="#menu">See the menu</a></div>
-  <div class="col-lg-6"><div class="pour" id="pour"><div class="cup big" id="big"></div><div class="tags" id="tags"></div></div><p class="now" id="now" aria-live="polite"></p></div>
+  <div class="col-lg-6"><div class="pour" id="pour"><div class="cup big" id="big"></div><div class="tags" id="tags"></div></div><div class="under"><p class="now" id="now" aria-live="polite"></p><div id="stirRow" hidden><button type="button" class="btn btn-outline-dark" id="stir" disabled>Stir it</button><span>Drag the glass to spin it</span></div></div></div>
 </div></div></section>
 
 <section class="menu" id="menu"><div class="container">
@@ -46,4 +46,5 @@
 <div class="modal fade" id="info" tabindex="-1" aria-labelledby="iName" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="iName"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="row align-items-center g-4"><div class="col-5"><div class="tile" id="iArt"></div></div><div class="col-7"><p id="iText"></p><ul class="list-unstyled parts" id="iParts"></ul><p class="price" id="iPrice"></p></div></div></div></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="app.js"></script>
+<script src="cup3d.js" defer></script>
 </body></html>

@@ -26,7 +26,12 @@ h1{font-size:clamp(2.7rem,6.6vw,5.4rem)}h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
 .tags span{position:absolute;left:0;transform:translateY(50%);transition:bottom .7s cubic-bezier(.3,.9,.3,1);line-height:1.15;font-weight:600;padding-left:2.1rem;white-space:nowrap}
 .tags span::before{content:"";position:absolute;left:0;top:50%;width:1.6rem;height:2px;background:var(--ink)}
 .tags small{display:block;font-weight:400;font-size:.9rem}
-.now{text-align:center;font-weight:600;margin:1.3rem 0 0}
+.under{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1.2rem;margin-top:1rem}.now{font-weight:700;margin:0}
+#stirRow{display:flex;align-items:center;gap:.9rem;font-size:.95rem}#stirRow[hidden]{display:none}
+#stir{--bs-btn-color:var(--ink);--bs-btn-border-color:var(--ink);--bs-btn-hover-bg:var(--ink);--bs-btn-hover-border-color:var(--ink);--bs-btn-active-bg:var(--ink);--bs-btn-disabled-color:var(--ink);--bs-btn-disabled-border-color:var(--ink);--bs-btn-border-width:2px;--bs-btn-border-radius:12px;font-weight:600;min-height:46px}
+/* 3D version of the glass, added by cup3d.js when the browser supports it */
+.is3d{display:block;height:clamp(340px,44vw,540px)}.is3d .big{display:none}.is3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.is3d canvas:active{cursor:grabbing}
+.is3d .tags{position:absolute;inset:0;width:auto;height:auto;margin:0;pointer-events:none}.is3d .tags span{left:0;top:0;bottom:auto!important;transition:opacity .3s}
 .menu{padding-block:5rem}
 .nav-pills{--bs-nav-pills-link-active-bg:var(--ink);--bs-nav-pills-border-radius:12px;gap:.25rem}.nav-pills .nav-link{color:var(--ink);font-weight:600;min-height:46px}.nav-pills .nav-link:not(.active):hover{background:var(--butter)}
 .card{--bs-card-border-width:0;--bs-card-bg:transparent;--bs-card-border-radius:20px;--bs-card-spacer-x:.2rem;--bs-card-spacer-y:.9rem;--bs-card-color:var(--ink);height:100%}
@@ -41,6 +46,6 @@ h1{font-size:clamp(2.7rem,6.6vw,5.4rem)}h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
 .pot{width:min(330px,80%)}.steam path{animation:steam 3.6s ease-in-out infinite}.steam path+path{animation-delay:-1.8s}@keyframes steam{0%,100%{opacity:.25;transform:translateY(6px)}50%{opacity:.9;transform:none}}
 footer{background:var(--paprika);color:#fff;padding-block:3.5rem 1.6rem}footer a{color:#fff;text-underline-offset:.25em}footer h3{font-size:1.1rem;font-weight:700}.fname{font-weight:800;font-size:2.6rem;letter-spacing:-.05em;line-height:1;margin-bottom:.8rem}.note{margin:2.2rem 0 0;font-size:.95rem}
 .modal-content{border:0;border-radius:24px;background:var(--milk)}.modal-header{border:0;padding-bottom:0}.modal-title{font-size:2rem}.parts li{display:flex;align-items:center;gap:.6rem;padding:.2rem 0}.parts b{width:18px;height:18px;border-radius:5px;border:1px solid rgba(58,15,18,.25);flex:none}
-@media(max-width:991px){.hero{padding-bottom:3rem}.pour{height:330px}}
+@media(max-width:991px){.hero{padding-bottom:2.5rem}.pour{height:330px}.is3d{height:min(400px,96vw)}}
 @media(max-width:575px){.menu,.about{padding-block:3.5rem}.card-title{font-size:1.08rem}.card-text{font-size:.9rem;line-height:1.45}.cup{--w:92px;--h:114px}.big{--w:180px;--h:100%}.tags{width:140px}.nav-pills .nav-link{padding-inline:.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.steam path,.fill i,.tags span,.card .cup{animation:none;transition:none}}
