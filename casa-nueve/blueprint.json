@@ -1,0 +1,12 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": { "title": "Casa Nueve", "author": "Hari Harsha", "description": "Spanish lead generation site for a fictional renovation company." },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "login": true,
+  "steps": [
+    { "step": "setSiteLanguage", "language": "es_ES" },
+    { "step": "installPlugin", "pluginData": { "resource": "url", "url": "https://harsha-webdev.github.io/portfolio-sites/casa-nueve/nueve-consultas.zip" }, "options": { "activate": true } },
+    { "step": "installTheme", "themeData": { "resource": "url", "url": "https://harsha-webdev.github.io/portfolio-sites/casa-nueve/nueve-theme.zip" }, "options": { "activate": true } }
+  ]
+}

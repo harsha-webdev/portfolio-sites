@@ -1,0 +1,76 @@
+/*
+Theme Name: Nueve
+Description: Tema de bloques para una empresa de reformas (concepto). A block theme for a renovation company concept site.
+Author: Hari Harsha
+Version: 1.1
+Requires at least: 6.5
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+Text Domain: nueve
+*/
+:root{--green:#0f3d33;--pink:#fbd9d6;--lime:#e6e04a;--white:#fff;--mist:#eef4ef}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased}
+h1,h2{text-wrap:balance}
+:focus-visible{outline:3px solid #c42a5b;outline-offset:3px}
+.wp-site-blocks>*{margin-block-start:0!important}
+a{text-underline-offset:.22em}
+/* Header */
+.cab{padding-block:1rem}.cab .wp-block-site-title a{text-decoration:none}
+.cab .wp-block-navigation a:hover{text-decoration:underline}
+.cab .tel a{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:.75rem 1.2rem;border-radius:8px;white-space:nowrap}
+.cab .tel{margin:0}
+/* Buttons */
+.wp-block-button__link{transition:background .15s}.wp-block-button__link:hover{background:#1a5a4c!important;color:#fff!important}
+/* Hero */
+.hero{overflow:hidden}.hero h1{margin-bottom:1.2rem}
+.hero .wp-block-columns{align-items:center}
+.puntos{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.55rem;font-weight:600}
+.puntos li{padding-left:2.1rem;position:relative}
+.puntos li::before{content:"";position:absolute;left:0;top:.2em;width:1.25rem;height:1.25rem;background:var(--lime);border-radius:5px}
+.puntos li::after{content:"";position:absolute;left:.42rem;top:.36em;width:.36rem;height:.68rem;border:solid var(--green);border-width:0 .17rem .17rem 0;transform:rotate(42deg)}
+/* Form */
+.nf{background:#fff;color:var(--green);padding:clamp(1.4rem,3vw,2.2rem);border-radius:20px}
+.nf h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:0 0 .3rem;line-height:1.05;letter-spacing:-.03em;font-weight:800}.nf>p{margin:0 0 1.2rem}
+.nf label{display:block;font-weight:700;margin-bottom:.25rem}
+.nf input,.nf textarea{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:#fff;border:2px solid #7c9a91;border-radius:8px;padding:.7rem .85rem;min-height:50px}
+.nf textarea{min-height:104px;resize:vertical;display:block}
+.nf [aria-invalid=true]{border-color:#b3204d}
+.nf .e{color:#a51a45;font-weight:600;font-size:.95rem;min-height:1.6em;display:block}
+.nf .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.nf button{width:100%;border:0;border-radius:8px;background:var(--green);color:#fff;font:inherit;font-weight:800;font-size:1.1rem;min-height:56px;cursor:pointer}.nf button:hover{background:#1a5a4c}.nf button:disabled{opacity:.6}
+.nf small{display:block;margin-top:.8rem;font-size:.92rem}
+.nf .miel{position:absolute;left:-9999px}
+/* Before and after */
+.ad{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1200/600;background:#ccc;--p:50%}
+.ad svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ad .des{clip-path:inset(0 0 0 var(--p))}
+.ad .raya{position:absolute;top:0;bottom:0;left:var(--p);width:6px;margin-left:-3px;background:#fff;pointer-events:none}
+.ad .raya::after{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;border-radius:50%;translate:-50% -50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f3d33' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center/32px no-repeat}
+.ad input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ad:has(input:focus-visible){outline:3px solid #c42a5b;outline-offset:4px}
+.ad b{position:absolute;bottom:1rem;background:#fff;color:var(--green);padding:.35rem .9rem;border-radius:7px;pointer-events:none}.ad .a1{left:1rem}.ad .a2{right:1rem}
+/* Lists */
+.serv{border-top:2px solid var(--green);padding-block:1.7rem}.serv .wp-block-column>*{margin-block:0}.serv h3 a{text-decoration-thickness:2px}
+.serv p.desde{font-weight:800;font-size:1.3rem}
+.pasos{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.pasos li{counter-increment:p}.pasos li::before{content:counter(p);display:grid;place-items:center;width:3.4rem;height:3.4rem;background:var(--lime);color:var(--green);font-weight:900;font-size:1.7rem;border-radius:10px;margin-bottom:1rem}
+.pasos strong{display:block;font-size:1.3rem;letter-spacing:-.02em;line-height:1.15;margin-bottom:.3rem}
+.wp-block-details{border-bottom:2px solid var(--green);padding-block:1.1rem;margin:0!important}.wp-block-details summary{font-weight:800;font-size:1.25rem;cursor:pointer;letter-spacing:-.015em}.wp-block-details p{margin:.7rem 0 .2rem;max-width:62ch}
+.wp-block-table td{border:0!important;border-bottom:1px solid #a9c1b8!important;padding:.65rem 0!important}
+.pie a{color:inherit}
+.llama{display:none}
+@media(max-width:781px){
+ .pasos{grid-template-columns:1fr 1fr}.ad{aspect-ratio:4/3.4}.nf .dos{grid-template-columns:1fr}
+ .cab .tel{display:none}
+ .llama{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;position:fixed;inset:auto 0 0;z-index:50;background:#fff;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));border-top:2px solid var(--green)}
+ .llama a{display:grid;place-items:center;min-height:50px;border-radius:8px;font-weight:800;text-decoration:none;background:var(--lime);color:var(--green)}.llama a+a{background:var(--green);color:#fff}
+ .pie{padding-bottom:6.5rem!important}
+}
+@media(max-width:430px){.pasos{grid-template-columns:1fr}.pasos li{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:start}.pasos li::before{grid-row:1/3;margin:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Spacing between columns and rows */
+.hero .wp-block-columns{gap:clamp(2rem,6vw,5rem)}
+.serv:last-child{border-bottom:2px solid var(--green)}.pasos{margin-top:2rem}
+.serv.wp-block-columns{margin-block:0;gap:.8rem 2.5rem}
+h2+.serv.wp-block-columns{margin-top:1.8rem}
