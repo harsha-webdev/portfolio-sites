@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanghi | Family hair salon</title>
+<meta name="description" content="Haircuts, colour and care for the whole family. See every price before you visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--pista:#dbe9bd;--aub:#34123f;--copper:#b9481f;--white:#fff;--mint:#f3f8e8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{font:400 1.0625rem/1.5 "Familjen Grotesk",system-ui,sans-serif;color:var(--aub);background:var(--white)}
+a{color:inherit;text-underline-offset:.25em}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+.hero{position:relative;background:var(--pista);height:min(760px,92svh);min-height:590px;overflow:hidden}
+#hair{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:none}
+#comb{position:absolute;left:0;top:0;width:150px;pointer-events:none;z-index:2;will-change:transform}
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding-block:1.1rem;pointer-events:none}header>*{pointer-events:auto}
+.logo{font-size:1.65rem;font-weight:700;letter-spacing:-.04em;text-decoration:none}
+nav{display:flex;gap:1.4rem;align-items:center;font-weight:600;background:var(--mint);border-radius:99px;padding:.35rem .35rem .35rem 1.4rem}
+.btn{display:inline-block;border:0;background:var(--aub);color:#fff;font-weight:600;padding:.85rem 1.35rem;border-radius:99px;text-decoration:none;min-height:48px}
+.btn:hover{background:#55216a}
+.copy{position:relative;z-index:3;width:min(31rem,46%);padding-top:clamp(1rem,9vh,5.5rem);pointer-events:none}.copy a,.copy button{pointer-events:auto}
+h1,h2{font-weight:700;letter-spacing:-.05em;line-height:.93;text-wrap:balance}
+h1{font-size:clamp(3.1rem,7.2vw,6.3rem)}
+h2{font-size:clamp(2.3rem,4.8vw,4rem)}
+.copy p{font-size:1.2rem;margin:1.3rem 0 1.6rem;max-width:30ch}
+.tidy{position:absolute;z-index:3;right:max(1.25rem,calc(50vw - 600px));bottom:1.2rem;display:flex;gap:1rem;align-items:center;background:var(--mint);padding:.45rem .5rem .45rem 1.1rem;border-radius:99px;font-weight:600}
+.tidy button{border:0;background:var(--pista);border-radius:99px;padding:.5rem 1rem;min-height:44px;font-weight:600}
+.facts{background:var(--aub);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem 2rem;padding-block:1.3rem}
+.facts strong{display:block;font-size:1.15rem}.facts span{color:#dccbe3}
+.prices{padding-block:5rem}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1.4rem 2rem;flex-wrap:wrap;margin-bottom:2rem}
+.tabs{display:flex;gap:.4rem;background:var(--mint);padding:.35rem;border-radius:99px}
+.tabs button{border:0;background:none;border-radius:99px;padding:.6rem 1.3rem;min-height:46px;font-weight:600}
+.tabs [aria-pressed=true]{background:var(--aub);color:#fff}
+.cols{display:grid;grid-template-columns:1fr 340px;gap:3.5rem;align-items:start}
+.svc{width:100%;display:grid;grid-template-columns:30px 1fr auto;gap:0 1rem;align-items:center;text-align:left;border:0;border-bottom:1px solid #d5dfc0;background:none;padding:1.05rem .6rem 1.05rem .2rem}
+.svc:hover{background:var(--mint)}
+.svc i{width:26px;height:26px;border:2px solid var(--aub);border-radius:50%;display:grid;place-items:center}
+.svc svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3;opacity:0}
+.svc[aria-pressed=true] i{background:var(--copper);border-color:var(--copper)}.svc[aria-pressed=true] svg{opacity:1}
+.svc b{font-size:1.3rem;letter-spacing:-.02em;font-weight:600;line-height:1.2}.svc em{font-style:normal;color:#64486d;grid-column:2}
+.svc strong{font-size:1.45rem;letter-spacing:-.03em;grid-row:1/3;grid-column:3}
+.visit{position:sticky;top:1.2rem;background:var(--pista);border-radius:26px;padding:1.6rem}
+.visit h3{font-size:1.7rem;letter-spacing:-.03em;line-height:1.1}
+.visit ul{list-style:none;padding:0;margin:.8rem 0}.visit li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0}
+.sum{border-top:2px solid var(--aub);padding-top:.9rem;margin-bottom:1.1rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.sum b{font-size:2rem;letter-spacing:-.04em;line-height:1}
+.visit .btn{width:100%;text-align:center}.visit .btn:disabled{background:#a9b98a;color:#2d3a17;cursor:default}
+.find{background:var(--copper);color:#fff;padding-block:5rem}
+.find .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.find a.btn{background:#fff;color:var(--aub)}.find a.btn:hover{background:var(--pista)}
+address{font-style:normal;font-size:1.35rem;line-height:1.4;margin:1.4rem 0 1.6rem}
+.acts{display:flex;gap:.8rem;flex-wrap:wrap}.acts .alt{background:none!important;color:#fff!important;border:2px solid #fff}
+table{width:100%;border-collapse:collapse;font-size:1.15rem}th,td{padding:.62rem 0;border-bottom:1px solid #d98560;text-align:left;font-weight:400}td{text-align:right}tr.now th,tr.now td{font-weight:700}
+footer{padding-block:1.6rem}
+dialog{border:0;border-radius:26px;padding:2rem;margin:auto;width:min(450px,calc(100vw - 2rem));color:inherit}dialog::backdrop{background:rgba(52,18,63,.65)}
+dialog h2{font-size:2.1rem}dialog p{margin:.9rem 0}
+#msg{background:var(--pista);padding:1rem 1.2rem;border-radius:18px 18px 18px 4px;white-space:pre-line}
+@media(max-width:860px){
+ nav{background:none;padding:0}nav a:not(.btn){display:none}
+ .hero{height:auto;min-height:0;padding-bottom:372px}.copy{width:auto;padding-top:.6rem}.copy p{margin:.9rem 0 1.1rem}
+ #hair{top:auto;bottom:0;height:340px;border-top:10px solid var(--aub)}.tidy{right:1.25rem;left:auto}
+ .facts .wrap{grid-template-columns:1fr;gap:.8rem}.facts div{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.facts span{text-align:right}
+ .cols{grid-template-columns:1fr;gap:1.5rem}.visit{position:sticky;top:auto;bottom:.7rem;padding:1.1rem 1.2rem;box-shadow:0 0 0 5px #fff}.visit h3,.visit ul{display:none}.visit .sum{border:0;padding:0;margin-bottom:.7rem}
+ .prices,.find{padding-block:3.5rem}.find .wrap{grid-template-columns:1fr;gap:2.5rem}.tabs{width:100%}.tabs button{flex:1;padding-inline:.5rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="hero" id="top">
+ <canvas id="hair" aria-hidden="true"></canvas>
+ <svg id="comb" viewBox="0 0 150 74" aria-hidden="true"><path fill="#fff" d="M8 0h134a8 8 0 0 1 8 8v14H0V8a8 8 0 0 1 8-8Z"/><g id="teeth" fill="#fff"></g></svg>
+ <div class="wrap"><header><a class="logo" href="#top">Kanghi</a><nav aria-label="Main"><a href="#prices">Prices</a><a href="#find">Find us</a><a class="btn" href="tel:+910000000000">Call us</a></nav></header>
+ <div class="copy"><h1>Good hair for the whole family</h1><p>Cuts, colour and care for women, men and kids. Every price is listed, so you know the cost before you sit down.</p><a class="btn" href="#prices">See prices</a></div></div>
+ <div class="tidy"><span id="tidy">Comb the hair</span><button id="mess">Mess it up</button></div>
+</section>
+<section class="facts" aria-label="Key information"><div class="wrap"><div><strong id="open">Opening hours</strong><span id="openSub">Tuesday to Sunday</span></div><div><strong>Walk in or call</strong><span>+91 00000 00000</span></div><div><strong>4 Garden Lane</strong><span>Next to the post office</span></div></div></section>
+<main>
+<section class="prices" id="prices"><div class="wrap"><div class="head"><h2>Prices</h2><div class="tabs" role="group" aria-label="Show prices for"></div></div>
+ <div class="cols"><div id="list"></div><aside class="visit" aria-live="polite"><h3>Your visit</h3><ul id="picked"></ul><div class="sum"><span id="mins"></span><b id="total"></b></div><button class="btn" id="send">Send on WhatsApp</button></aside></div></div></section>
+<section class="find" id="find"><div class="wrap"><div><h2>Find us</h2><address>Kanghi Family Salon<br>4 Garden Lane, next to the post office</address><div class="acts"><a class="btn" href="tel:+910000000000">Call +91 00000 00000</a><button class="btn alt" id="map">Get directions</button></div></div><table id="hours"></table></div></section>
+</main>
+<footer><div class="wrap">Kanghi is a concept website. The salon, prices, address and phone number are made up.</div></footer>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh"></h2><p id="dp"></p><p id="msg"></p><button class="btn" id="ok">Close</button></dialog>
+<script>
+const $=s=>document.querySelector(s),rs=n=>'₹'+n.toLocaleString('en-IN'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Prices: [name, detail, price, minutes] */
+const P={Women:[['Haircut and blow-dry','Wash, cut and finish',650,60],['Trim','Up to two inches',350,30],['Hair spa','Deep conditioning with a head massage',900,60],['Root touch-up','Ammonia-free colour',1100,75],['Full colour','Shoulder length. Longer hair costs more.',2400,120],['Party styling','Curls, straightening or an updo',800,45]],
+Men:[['Haircut','Scissors or clippers, with a wash',300,30],['Beard trim','Shaped and lined',150,15],['Shave','Hot towel and balm',200,20],['Hair colour','Ammonia-free colour',600,45],['Head massage','Warm coconut or almond oil',250,20]],
+Kids:[['Haircut','For children under 12',200,20],['First haircut','Slow and gentle, with a keepsake curl',300,30],['Festival styling','Braids, curls or a neat parting',250,20]]};
+let who='Women',pick=new Map();
+const tm=m=>m<60?`${m} minutes`:`${Math.floor(m/60)} hr${m%60?` ${m%60} min`:''}`;
+$('.tabs').innerHTML=Object.keys(P).map(k=>`<button data-w="${k}">${k}</button>`).join('');
+function list(){document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===who));
+ $('#list').innerHTML=P[who].map(([n,d,p,m],i)=>`<button class="svc" data-i="${i}" aria-pressed="${pick.has(who+i)}"><i><svg viewBox="0 0 16 16"><path d="m2 8 4 4 8-9"/></svg></i><b>${n}</b><em>${d}, ${tm(m)}</em><strong>${rs(p)}</strong></button>`).join('').replace(/\.<\/em>/g,'</em>').replace(/\., /g,'. Takes ')}
+function sum(){let t=0,m=0;pick.forEach(x=>{t+=x[2];m+=x[3]});$('#picked').innerHTML=pick.size?[...pick.values()].map(x=>`<li><span>${x[4]}: ${x[0]}</span><span>${rs(x[2])}</span></li>`).join(''):'<li>Choose services from the list to see your total.</li>';
+ $('#total').textContent=rs(t);$('#mins').textContent=pick.size?`About ${tm(m)}`:'Nothing chosen yet';$('#send').disabled=!pick.size}
+$('.tabs').onclick=e=>{const b=e.target.closest('[data-w]');if(b){who=b.dataset.w;list()}};
+$('#list').onclick=e=>{const b=e.target.closest('.svc');if(!b)return;const k=who+b.dataset.i,on=pick.has(k);on?pick.delete(k):pick.set(k,[...P[who][b.dataset.i],who]);b.setAttribute('aria-pressed',!on);sum()};
+list();sum();
+const say=(h,p,m)=>{$('#dh').textContent=h;$('#dp').textContent=p;$('#msg').textContent=m||'';$('#msg').hidden=!m;$('#dlg').showModal()};
+$('#send').onclick=()=>{let t=0;const L=[...pick.values()].map(x=>{t+=x[2];return`${x[4]}: ${x[0]} (${rs(x[2])})`});say('Your message is ready','On a live salon site, this opens WhatsApp with the message already written.',`Hi, I'd like to book:\n${L.join('\n')}\nTotal: ${rs(t)}\nWhat times are free?`)};
+$('#map').onclick=()=>say('Directions','On a live salon site, this opens the salon in Google Maps.');$('#ok').onclick=()=>$('#dlg').close();
+/* Opening hours, always in India time */
+const H=[['Sunday',9,20],['Monday'],['Tuesday',10,20],['Wednesday',10,20],['Thursday',10,20],['Friday',10,21],['Saturday',9,21]],hr=h=>`${h%12||12} ${h<12?'am':'pm'}`;
+function hours(now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}))){const d=now.getDay(),h=now.getHours(),T=H[d];
+ $('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'now':''}"><th scope="row">${H[i][0]}</th><td>${H[i][1]?`${hr(H[i][1])} to ${hr(H[i][2])}`:'Closed'}</td></tr>`).join('');
+ if(T[1]&&h>=T[1]&&h<T[2]){$('#open').textContent='Open now';$('#openSub').textContent=`Until ${hr(T[2])} today`}
+ else if(T[1]&&h<T[1]){$('#open').textContent='Closed right now';$('#openSub').textContent=`Opens at ${hr(T[1])} today`}
+ else{let i=1;while(!H[(d+i)%7][1])i++;const N=H[(d+i)%7];$('#open').textContent=T[1]?'Closed right now':'Closed today';$('#openSub').textContent=`Opens ${i===1?'tomorrow':N[0]} at ${hr(N[1])}`}}
+hours();
+/* Hair you can comb. Each strand point keeps its own frizz (0 = combed) and a springy push from the comb. */
+const cv=$('#hair'),x=cv.getContext('2d'),comb=$('#comb'),K=15,COL=['#34123f','#4b1c46','#6b2540','#8f3426','#b9481f','#d06a35'];
+$('#teeth').innerHTML=Array.from({length:15},(_,i)=>`<rect x="${2+i*10.2}" y="18" width="4.6" height="${i%14?52:56}" rx="2.3"/>`).join('');
+let W,Ht,S=[],ptr={x:-999,y:-999,vx:0,vy:0,on:false},auto=0,seen=true,last=0;
+function size(){const r=cv.getBoundingClientRect(),q=Math.min(devicePixelRatio,2);if(r.width===W&&r.height===Ht)return;W=r.width;Ht=r.height;cv.width=W*q;cv.height=Ht*q;x.setTransform(q,0,0,q,0,0);
+ const wide=W>860,a=wide?W*.53:-10,b=W+(wide?20:10),n=Math.round((b-a)/(wide?2.7:2.5));
+ S=Array.from({length:n},(_,i)=>{const r=Math.random;return{x:a+(b-a)*(i+.5)/n+(r()-.5)*5,len:Ht*(wide?.86:.86)*(1-.16*r()*r()),w:1+r()*2.1,c:COL[Math.min(5,Math.floor(((i/n)*.75+r()*.45)*5.4))],a:7+r()*21,q:1.1+r()*1.7,p:r()*6.3,f:Array(K).fill(1),d:Array(K).fill(0),v:Array(K).fill(0)}}).sort(()=>Math.random()-.5)}
+const mess=()=>{S.forEach(s=>s.f.fill(1));auto=0};
+function brush(px,py,vx,vy){const R=W>860?72:58;for(const s of S)for(let k=1;k<K;k++){const y=k/(K-1)*s.len,X=s.x+s.d[k];const dx=X-px,dy=y-py;if(dx*dx+dy*dy*1.6<R*R){s.f[k]*=.74;if(k<K-1)s.f[k+1]*=.95;s.v[k]+=vx*.055}}}
+function frame(t){if(!seen)return;const dt=Math.min(.033,(t-last)/1000||.016);last=t;size();
+ if(!ptr.on&&auto<1&&!calm){auto=Math.min(1,auto+dt/2.6);const wide=W>860,e=auto,px=(wide?W*.64:W*.22)+Math.sin(e*3)*W*.05,py=e*Ht*.86;brush(px,py,2,8);place(px,py)}
+ else if(ptr.on)place(ptr.x,ptr.y);
+ x.clearRect(0,0,W,Ht);x.lineCap='round';x.lineJoin='round';let tot=0;
+ for(const s of S){x.beginPath();x.moveTo(s.x,-6);let ox=s.x,oy=-6;for(let k=1;k<K;k++){s.v[k]+=(-s.d[k]*46-s.v[k]*7)*dt;s.d[k]+=s.v[k]*dt*60*.35;const u=k/(K-1),y=u*s.len,sway=calm?0:Math.sin(t/1700+s.x*.006+u*2)*5*u,X=s.x+s.d[k]*u+sway+s.f[k]*s.a*u**.6*Math.sin(u*s.q*6.3+s.p);x.quadraticCurveTo(ox,oy,(ox+X)/2,(oy+y)/2);ox=X;oy=y;tot+=s.f[k]}x.lineTo(ox,oy);x.strokeStyle=s.c;x.lineWidth=s.w;x.stroke()}
+ const done=Math.round(100-tot/(S.length*(K-1))*100),m=done>90?'Looking neat':done>4&&(ptr.on||auto>=1)?`${done}% combed`:'Comb the hair';if($('#tidy').textContent!==m)$('#tidy').textContent=m;requestAnimationFrame(frame)}
+const place=(px,py)=>{const o=cv.offsetTop;comb.style.transform=`translate(${px-75}px,${py+o-34}px)`};
+const move=e=>{const r=cv.getBoundingClientRect(),nx=e.clientX-r.left,ny=e.clientY-r.top;if(ptr.on){const vx=nx-ptr.x,vy=ny-ptr.y,n=Math.max(1,Math.ceil(Math.hypot(vx,vy)/24));for(let i=1;i<=n;i++)brush(ptr.x+vx*i/n,ptr.y+vy*i/n,vx/n,vy/n)}ptr={x:nx,y:ny,on:true};auto=1};
+cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',move);cv.addEventListener('pointerleave',()=>{ptr.on=false});cv.addEventListener('pointercancel',()=>{ptr.on=false});
+$('#mess').onclick=mess;size();place(W>860?W*.64:W*.22,0);
+new IntersectionObserver(([e])=>{const w=seen;seen=e.isIntersecting;if(seen&&!w)requestAnimationFrame(frame)}).observe(cv);requestAnimationFrame(frame);
+</script>
+</body></html>
